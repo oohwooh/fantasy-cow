@@ -33,7 +33,7 @@ async function run() {
         );
 
         const failCount = failComments.length;
-
+        const hintMsg = `\n\n⚠️ You have ${failCount} previous failed validation attempts. Please schedule a CSE session using your student dashboard (if you are a CodeDay Labs student) or tag a maintainer to ask for help!`;
         // --- Start validation ---
 
         console.log(`🔍 Validating PR #${pr_number} from ${pr.user.login}`);
@@ -56,7 +56,7 @@ async function run() {
             commentString += `\n---\n\n`;
             commentString += "❌ No JSON file found! Please include your **<cow>.json** file.\n";
             if (failCount >= 3) {
-                commentString += `\n\n⚠️ You have ${failCount} previous failed validation attempts. Please schedule a CSE session using your student dashboard.`;
+                commentString += hintMsg;
             }
             await comment(commentString);
             process.exit(1);
@@ -67,7 +67,7 @@ async function run() {
             commentString += `\n---\n\n`;
             commentString += "❌ Multiple JSON files found! Please include only one **<cow>.json** file.\n";
             if (failCount >= 3) {
-                commentString += `\n\n⚠️ You have ${failCount} previous failed validation attempts. Please schedule a CSE session using your student dashboard.`;
+                commentString += hintMsg;
             }
             await comment(commentString);
             process.exit(1);
@@ -87,7 +87,7 @@ async function run() {
             commentString += `\n---\n\n`;
             commentString += `❌ File **${file.filename}** is not valid JSON!`;
             if (failCount >= 3) {
-                commentString += `\n\n⚠️ You have ${failCount} previous failed validation attempts. Please schedule a CSE session using your student dashboard.`;
+                commentString += hintMsg;
             }
             await comment(commentString);
             process.exit(1);
@@ -102,7 +102,7 @@ async function run() {
             commentString += `\n---\n\n`;
             commentString += `❌ File **${file.filename}** is missing: ${missing.join(", ")}. These are required for further validation.`;
             if (failCount >= 3) {
-                commentString += `\n\n⚠️ You have ${failCount} previous failed validation attempts. Please schedule a CSE session using your student dashboard.`;
+                commentString += hintMsg;
             }
             await comment(commentString);
             process.exit(1);
@@ -217,7 +217,7 @@ async function run() {
         } else {
             commentString += `❌ ${testsPassed}/${testsToRun.length} passed. Please fix the issues above and update your PR.`;
             if (failCount >= 3) {
-                commentString += `\n\n⚠️ You have ${failCount} previous failed validation attempts. Please schedule a CSE session using your student dashboard.`;
+                commentString += hintMsg;
             }
             await comment(commentString);
             process.exit(1);
